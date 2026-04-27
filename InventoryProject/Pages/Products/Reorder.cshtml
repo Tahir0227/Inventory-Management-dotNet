@@ -1,0 +1,64 @@
+@page
+@model InventoryProject.Pages.Products.ReorderModel
+@{
+    ViewData["Title"] = "Needs Reorder";
+    ViewData["ActivePage"] = "Reorder";
+}
+
+<partial name="_InventoryNav" />
+
+<div class="container mt-2">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold text-danger">
+            <i class="bi bi-cart-dash-fill me-2"></i>Needs Reorder
+        </h2>
+        <span class="badge bg-danger fs-6 px-3 py-2">
+            @Model.lowStockProducts.Count item(s) need restocking
+        </span>
+    </div>
+
+    @if (!Model.lowStockProducts.Any()) {
+        <div class="alert alert-success d-flex align-items-center shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill fs-4 me-3"></i>
+            <div>
+                <strong>All good!</strong> Every product is sufficiently stocked. No reorders needed right now.
+            </div>
+        </div>
+    } else {
+        
+
+        <table class="table table-hover table-bordered shadow-sm align-middle">
+            <thead class="table-danger">
+                <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Current Stock</th>
+                    <th>Price</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.lowStockProducts) {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Name</td>
+                        <td>@item.Category</td>
+                        <td>
+                            <span class="badge bg-danger me-1">Low</span>
+                            <span class="text-danger fw-bold">@item.Quantity</span>
+                        </td>
+                        <td>₹@item.Price.ToString("N2")</td>
+                        <td class="text-center">
+                            <a href="/Products/Edit?id=@item.Id" class="btn btn-sm btn-warning">
+                                 Update Stock
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        
+    }
+</div>

@@ -1,0 +1,28 @@
+@{
+    var active = ViewData["ActivePage"]?.ToString();
+}
+
+<div class="bg-light border-bottom mb-4 shadow-sm">
+    <div class="container">
+        <ul class="nav nav-tabs border-0 pt-2">
+            <li class="nav-item">
+                <a class="nav-link @(active == "Index" ? "active bg-primary text-white rounded-top" : "text-dark")"
+                   href="/Products/Index">
+                    <i class="bi bi-box-fill me-1"></i> All Stock
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @(active == "Create" ? "active bg-primary text-white rounded-top" : "text-dark")"
+                   href="/Products/Create">
+                    <i class="bi bi-plus-circle-fill me-1"></i> Add Product
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @(active == "Reorder" ? "active bg-danger text-white rounded-top" : "text-danger")"
+                   href="/Products/Reorder">
+                    <i class="bi bi-cart-dash-fill me-1"></i> Needs Reorder
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>

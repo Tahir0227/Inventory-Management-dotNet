@@ -1,0 +1,57 @@
+@page
+@model InventoryProject.Pages.Products.EditModel
+@{
+    ViewData["Title"] = "Edit Product";
+    ViewData["ActivePage"] = "Index";
+}
+
+<partial name="_InventoryNav" />
+
+<div class="container py-4">
+    <div class="col-md-6 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white d-flex align-items-center gap-2">
+                <h4 class="mb-0">Edit Product</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <input type="hidden" asp-for="product.Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Product Name</label>
+                        <input class="form-control" asp-for="product.Name" />
+                        <span asp-validation-for="product.Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Category</label>
+                        <input class="form-control" asp-for="product.Category" />
+                        <span asp-validation-for="product.Category" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Quantity</label>
+                            <input class="form-control" type="number" min="0" asp-for="product.Quantity" />
+                            <span asp-validation-for="product.Quantity" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Price (₹)</label>
+                            <input class="form-control" type="number" step="0.01" min="0" asp-for="product.Price" />
+                            <span asp-validation-for="product.Price" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-info text-white">
+                            <i class="bi bi-check-circle-fill me-1"></i> Update Product
+                        </button>
+                        <a href="/Products/Index" class="btn btn-light">
+                            <i class="bi bi-arrow-left me-1"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
